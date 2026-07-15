@@ -23,6 +23,7 @@ export default function Header() {
     { title: "Home", url: "/" },
     { title: "Products", url: "/products" },
     { title: "About", url: "/about" },
+     { title: "Blog", url: "/blog" },
     ...(user ? [{ title: "Manage Product", url: "/products/manage" }] : []),
     ...(user ? [{ title: "Create Product", url: "/products/create" }] : []),
   ];
