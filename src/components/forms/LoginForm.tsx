@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter } from "next/navigation"; // 1. Import useRouter
+import { useRouter } from "next/navigation";
 
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -11,31 +11,40 @@ import { Label } from "@/components/ui/label";
 
 export function LoginForm() {
   const { login, googleSignIn } = useAuth();
-  const router = useRouter(); // 2. Initialize router
+  const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    
+    setError("");
+    setLoading(true);
     try {
       await login(email, password);
-      router.push("/"); // 3. Redirect to home on success
-      router.refresh(); // 4. Refresh to update auth state
-    } catch (error) {
-      console.error("Login failed", error);
+      router.push("/");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Login failed");
+    } finally {
+      setLoading(false);
     }
   }
 
   async function handleGoogle() {
+    setError("");
     try {
       await googleSignIn();
-      router.push("/"); // 5. Redirect on success
-      router.refresh();
-    } catch (error) {
-      console.error("Google login failed", error);
+      router.push("/");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Google sign-in failed");
     }
+  }
+
+  function handleDemoLogin() {
+    setEmail("demo@styleyou.com");
+    setPassword("Demo@1234");
   }
 
   return (
@@ -47,6 +56,10 @@ export function LoginForm() {
             Enter your email below to login
           </p>
         </div>
+
+        {error && (
+          <p className="text-sm text-destructive text-center">{error}</p>
+        )}
 
         <div className="grid gap-6">
           <div className="grid gap-2">
@@ -78,17 +91,26 @@ export function LoginForm() {
             />
           </div>
 
-          <Button type="submit" className="w-full">
-            Login
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? "Logging in..." : "Login"}
           </Button>
 
           <Button
             type="button"
             variant="outline"
             className="w-full"
-            onClick={handleGoogle} // 6. Use the wrapper function
+            onClick={handleGoogle}
           >
             Continue with Google
+          </Button>
+
+          <Button
+            type="button"
+            variant="secondary"
+            className="w-full"
+            onClick={handleDemoLogin}
+          >
+            Try Demo Account
           </Button>
         </div>
 
