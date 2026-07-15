@@ -61,11 +61,13 @@ export default function Header() {
 
         {/* Mobile Menu - Hydration fixed with asChild */}
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-          <SheetTrigger asChild>
-            <button className="md:hidden p-2 text-stone-800 hover:text-rose-600 transition-colors">
-              <Menu className="h-6 w-6" />
-            </button>
-          </SheetTrigger>
+          <SheetTrigger
+  render={
+    <button className="md:hidden p-2 text-stone-800 hover:text-rose-600 transition-colors">
+      <Menu className="h-6 w-6" />
+    </button>
+  }
+/>
           <SheetContent side="right" className="bg-[#F7E7CE] border-stone-300">
             <SheetHeader>
               <SheetTitle className="text-stone-900 font-serif">StyleYOU Menu</SheetTitle>
