@@ -9,7 +9,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
-import { Calendar, Menu, ShoppingBag } from "lucide-react";
+import { Menu, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -17,7 +17,6 @@ import { useState } from "react";
 export default function Header() {
   const router = useRouter();
   const { user, logout } = useAuth();
-
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const menuItems = [
@@ -28,127 +27,56 @@ export default function Header() {
     ...(user ? [{ title: "Create Product", url: "/products/create" }] : []),
   ];
 
-  const handleNavigation = (url: string) => {
-    router.push(url);
-    setMobileOpen(false);
-  };
-
-  const handleLogoutClick = () => {
-    setMobileOpen(false);
-    logout();
-  };
-
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="container flex h-16 items-center justify-between px-4">
+    // StyleYOU Theme: Champagne background with increased vertical/horizontal padding
+    <header className="sticky top-0 z-50 w-full border-b border-stone-300 bg-[#F7E7CE] text-stone-800 shadow-sm">
+      <div className="container flex h-20 items-center justify-between px-8 mx-auto">
+        
         {/* Logo */}
-        <button
-          onClick={() => handleNavigation("/")}
-          className="flex items-center gap-2 font-semibold text-xl hover:opacity-80 transition-opacity"
-        >
-          <ShoppingBag className="h-6 w-6" />
-          <span>Next Mart</span>
-        </button>
+        <Link href="/" className="flex items-center gap-2 font-bold text-2xl tracking-tight hover:opacity-80 transition-opacity">
+          <Sparkles className="h-6 w-6 text-rose-500" />
+          <span className="font-serif italic text-stone-900">StyleYOU</span>
+        </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-8">
           {menuItems.map((item) => (
-            <Link href={item.url} key={item.url}>
-              <button className="text-sm font-medium transition-colors hover:text-primary">
-                {item.title}
-              </button>
+            <Link href={item.url} key={item.url} className="text-sm font-medium hover:text-rose-600 transition-colors">
+              {item.title}
             </Link>
           ))}
         </nav>
 
-        {/* Desktop Auth Buttons */}
+        {/* Desktop Auth */}
         <div className="hidden md:flex items-center gap-3">
           {user ? (
-            <>
-              <div className="text-sm text-muted-foreground">{user.email}</div>
-              <Button onClick={handleLogoutClick} size="sm">
-                Logout
-              </Button>
-            </>
+            <Button onClick={logout} variant="outline" size="sm" className="border-stone-400 hover:bg-stone-200">Logout</Button>
           ) : (
             <>
-              <Button
-                variant="outline"
-                onClick={() => handleNavigation("/signup")}
-                size="sm"
-              >
-                Sign Up
-              </Button>
-              <Button onClick={() => handleNavigation("/login")} size="sm">
-                Login
-              </Button>
+              <Button variant="ghost" onClick={() => router.push("/login")} size="sm" className="hover:text-rose-600">Login</Button>
+              <Button onClick={() => router.push("/signup")} size="sm" className="bg-rose-500 hover:bg-rose-600 text-white rounded-full px-6">Sign Up</Button>
             </>
           )}
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu - Hydration fixed with asChild */}
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-          <SheetTrigger className="md:hidden">
-            <Button variant="ghost" size="icon">
-              <Menu className="h-5 w-5" />
-            </Button>
+          <SheetTrigger asChild>
+            <button className="md:hidden p-2 text-stone-800 hover:text-rose-600 transition-colors">
+              <Menu className="h-6 w-6" />
+            </button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-75">
+          <SheetContent side="right" className="bg-[#F7E7CE] border-stone-300">
             <SheetHeader>
-              <SheetTitle className="flex items-center gap-2">
-                <Calendar className="h-5 w-5" />
-                EventHub
-              </SheetTitle>
+              <SheetTitle className="text-stone-900 font-serif">StyleYOU Menu</SheetTitle>
             </SheetHeader>
-            <div className="flex flex-col gap-4 mt-8">
-              {/* Mobile Navigation */}
-              <nav className="flex flex-col gap-2">
-                {menuItems.map((item) => (
-                  <Link href={item.url} key={item.url}>
-                    <button className="text-left px-3 py-2 rounded-md hover:bg-accent transition-colors">
-                      {item.title}
-                    </button>
-                  </Link>
-                ))}
-              </nav>
-
-              {/* Mobile Auth Buttons */}
-              <div className="flex flex-col gap-2 pt-4 border-t">
-                {user ? (
-                  <>
-                    <div className="px-3 py-2 text-sm text-muted-foreground">
-                      <div className="font-medium text-foreground">
-                        {user.email}
-                      </div>
-                      <div className="text-xs">{user.email}</div>
-                    </div>
-                    <Button
-                      onClick={handleLogoutClick}
-                      variant="outline"
-                      className="w-full"
-                    >
-                      Logout
-                    </Button>
-                  </>
-                ) : (
-                  <>
-                    <Button
-                      onClick={() => handleNavigation("/login")}
-                      variant="outline"
-                      className="w-full"
-                    >
-                      Login
-                    </Button>
-                    <Button
-                      onClick={() => handleNavigation("/signup")}
-                      className="w-full"
-                    >
-                      Sign Up
-                    </Button>
-                  </>
-                )}
-              </div>
-            </div>
+            <nav className="flex flex-col gap-6 mt-8">
+              {menuItems.map((item) => (
+                <Link href={item.url} key={item.url} onClick={() => setMobileOpen(false)} className="text-lg font-medium hover:text-rose-600">
+                  {item.title}
+                </Link>
+              ))}
+            </nav>
           </SheetContent>
         </Sheet>
       </div>

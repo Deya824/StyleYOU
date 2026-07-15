@@ -10,7 +10,7 @@ export default function LoginPage() {
             <div className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-md">
               N
             </div>
-            NextMart
+            StyleYOU
           </Link>
         </div>
 
@@ -23,8 +23,8 @@ export default function LoginPage() {
 
       <div className="bg-muted relative hidden lg:block">
         <img
-          src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200"
-          alt="Authentication"
+          src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200"
+
           className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.3]"
         />
       </div>

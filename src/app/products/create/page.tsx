@@ -1,21 +1,18 @@
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AddProductForm } from "@/components/forms/AddProductForm";
 
 export default function AddProductPage() {
   return (
     <ProtectedRoute>
-      <div className="container py-10">
+      {/* Added mx-auto and px-4 for centering and mobile responsiveness */}
+      <div className="container py-10 max-w-2xl mx-auto px-4">
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl">Add Product</CardTitle>
+            <CardTitle className="text-2xl">Add New Product</CardTitle>
           </CardHeader>
-
           <CardContent>
-            <div className="flex h-80 items-center justify-center rounded-lg border border-dashed">
-              <p className="text-muted-foreground text-lg">
-                Product creation form will be here.
-              </p>
-            </div>
+            <AddProductForm />
           </CardContent>
         </Card>
       </div>
